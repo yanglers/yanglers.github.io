@@ -113,12 +113,13 @@ window.createAtlasExplorer = ({ globe, camera, radius, surface, render, resize }
   document.getElementById('clear-measurement').addEventListener('click',()=>{points=[];update();});
   selector.addEventListener('change',()=>{
     document.body.classList.toggle('flat-projection',flat());flatCanvas.hidden=!flat();
-    document.getElementById('projection-note').textContent={globe:'Globe: perspective view of a sphere. Drag to rotate.',flat:'Equirectangular: evenly spaced latitude and longitude; area and shape distort toward the poles.','equal-area':'Cylindrical equal-area: areas are preserved; shapes flatten toward the poles.',mercator:'Mercator: local angles are preserved; area increases toward the poles. Shown to ±80° latitude.'}[selector.value]+' Reference circles have a 6° spherical radius. Distances always follow the sphere.';
+    document.getElementById('projection-note').hidden=!flat();
+    document.getElementById('projection-note').textContent=flat()?{globe:'',flat:'Equirectangular: evenly spaced latitude and longitude; area and shape distort toward the poles.','equal-area':'Cylindrical equal-area: areas are preserved; shapes flatten toward the poles.',mercator:'Mercator: local angles are preserved; area increases toward the poles. Shown to ±80° latitude.'}[selector.value]+' Reference circles have a 6° spherical radius. Distances always follow the sphere.':'';
     resize();
   });
   window.addEventListener('scroll',()=>{if(flat()&&box){flatCanvas.style.top=`${-scrollY}px`;surface.style.top=`${box.y-scrollY}px`;}});
   new ResizeObserver(resize).observe(panel);
   panel.addEventListener('toggle',()=>{group.visible=panel.open;circleGroup.visible=panel.open&&circlesToggle.checked;resize();});
   update();
-  return {layout,draw,flat,toGlobe(){selector.value='globe';selector.dispatchEvent(new Event('change'));}, get measuring(){return panel.open&&measure.checked;}, setBorders(value){borders=value;draw();},reset(){selector.value='globe';document.body.classList.remove('flat-projection');flatCanvas.hidden=true;panel.open=false;circleGroup.visible=false;points=[];document.getElementById('projection-note').textContent='Globe: perspective view of a sphere. Drag to rotate; measurements follow its surface.';update();resize();}};
+  return {layout,draw,flat,toGlobe(){selector.value='globe';selector.dispatchEvent(new Event('change'));}, get measuring(){return panel.open&&measure.checked;}, setBorders(value){borders=value;draw();},reset(){selector.value='globe';document.body.classList.remove('flat-projection');flatCanvas.hidden=true;panel.open=false;circleGroup.visible=false;points=[];document.getElementById('projection-note').textContent='';document.getElementById('projection-note').hidden=true;update();resize();}};
 };

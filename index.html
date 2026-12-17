@@ -72,14 +72,14 @@
         <summary>Explore</summary>
         <label>Projection <select id="projection"><option value="globe">Globe</option><option value="flat">Equirectangular</option><option value="equal-area">Equal-area cylindrical</option><option value="mercator">Mercator (conformal)</option></select></label>
         <label><input type="checkbox" id="distortion-circles"> Show equal-radius reference circles</label>
-        <p id="projection-note">Globe: perspective view of a sphere. Drag to rotate; measurements follow its surface.</p>
+        <p id="projection-note" hidden></p>
         <p id="coordinate-readout">Move over the globe or map to inspect coordinates.</p>
         <label><input type="checkbox" id="measure-mode"> Select points to measure</label>
         <div class="point-inputs"><label>Latitude <input id="point-lat" type="number" min="-90" max="90" step="any" required placeholder="−90 to 90"></label><label>Longitude <input id="point-lon" type="number" min="-180" max="180" step="any" required placeholder="−180 to 180"></label><button type="button" id="add-point">Add point</button></div>
         <p id="measurement-result" aria-live="polite"></p>
         <button type="button" id="clear-measurement">Clear measurement</button>
       </details>
-      <p class="globe-help" id="globe-help">Scroll to zoom · Hold to pause · Drag to rotate · Arrow keys when focused</p>
+      <p class="globe-help" id="globe-help">Scroll to zoom. Hold to pause. Drag to rotate. Arrow keys when focused.</p>
   <aside id="place-card" hidden aria-labelledby="place-card-title">
     <h2 id="place-card-title"></h2>
     <svg id="place-map" viewBox="0 0 260 125" role="img" aria-label="Local boundary map"></svg>
@@ -265,7 +265,7 @@
     <button type="button" id="close-language" aria-label="Close language note">Close ×</button>
     <h2 id="language-language"></h2><p id="language-word"></p>
     <details id="script-anatomy">
-      <summary>Explore the script</summary>
+      <summary>Explore</summary>
       <p id="script-direction"></p>
       <p id="script-count"></p>
       <div id="script-groups" role="group" aria-label="Greeting character groups"></div>
@@ -286,7 +286,7 @@
   <script src="/js/interactions.js?v=a69ba0244acf"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-  <script src="/js/explore.js?v=e85ec29ecae9"></script>
+  <script src="/js/explore.js?v=9e9fc5761257"></script>
   <script src="/js/language-regions.js?v=0328150e67eb"></script>
   <script src="/js/language-coverage.js?v=df0fd3d27549"></script>
   <script src="/js/region-labels.js?v=bad8afdcae81"></script>
